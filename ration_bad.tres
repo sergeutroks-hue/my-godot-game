@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RationData" load_steps=3 format=3 uid="uid://nx0datkwosi0"]
+
+[ext_resource type="Texture2D" uid="uid://ci1i48jojx4aw" path="res://assets/icons/rations/ration_bad.png" id="1_epvtx"]
+[ext_resource type="Script" uid="uid://c2a1867e3lj4g" path="res://scripts/data/RationData.gd" id="1_v23sn"]
+
+[resource]
+script = ExtResource("1_v23sn")
+ration_name = "Сухая корка"
+description = "Чёрствый кусок хлеба. Едва съедобно, но спасает от голода."
+icon = ExtResource("1_epvtx")
+hp_penalty = 1
+color = Color(0.54509807, 0.4117647, 0.078431375, 1)
+metadata/_custom_type_script = "uid://c2a1867e3lj4g"

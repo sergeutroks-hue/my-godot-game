@@ -1,0 +1,384 @@
+[gd_scene load_steps=3 format=3 uid="uid://cse8r4gp71cox"]
+
+[ext_resource type="Script" uid="uid://h6gw6iq3ekvi" path="res://scripts/ui/InventoryUI.gd" id="1_5entl"]
+[ext_resource type="Script" uid="uid://wn1cuwfrwu0o" path="res://scripts/systems/InventorySystem.gd" id="2_31fix"]
+
+[node name="InventoryUI" type="Control" node_paths=PackedStringArray("inventory")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5entl")
+inventory = NodePath("InventorySystem")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.08, 0.85)
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -350.0
+offset_right = 600.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="MainPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleBar" type="HBoxContainer" parent="MainPanel/MainVBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainPanel/MainVBox/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "📦 ИНВЕНТАРЬ"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="MainPanel/MainVBox/TitleBar"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+text = "✕ Закрыть (I)"
+
+[node name="ContentHBox" type="HBoxContainer" parent="MainPanel/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainPanel/MainVBox/ContentHBox"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CharacterView" type="Control" parent="MainPanel/MainVBox/ContentHBox/LeftPanel"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+
+[node name="CharacterSprite" type="TextureRect" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/CharacterView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipmentGrid" type="GridContainer" parent="MainPanel/MainVBox/ContentHBox/LeftPanel"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="WeaponSlot" type="PanelContainer" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Оружие"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid/WeaponSlot"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "⚔️"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArmorSlot" type="PanelContainer" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Броня"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid/ArmorSlot"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "🛡️"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArtifactSlot1" type="PanelContainer" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Артефакт 1"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid/ArtifactSlot1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "💎"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArtifactSlot2" type="PanelContainer" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Артефакт 2"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid/ArtifactSlot2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "💎"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArtifactSlot3" type="PanelContainer" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Артефакт 3"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/EquipmentGrid/ArtifactSlot3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "💎"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatsPanel" type="VBoxContainer" parent="MainPanel/MainVBox/ContentHBox/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LevelLabel" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/StatsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+text = "УРОВЕНЬ: 1"
+
+[node name="PowerLabel" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/StatsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+text = "МОЩНОСТЬ: 0"
+
+[node name="SatietyBar" type="ProgressBar" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/StatsPanel"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+value = 1.0
+show_percentage = false
+
+[node name="SatietyLabel" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/StatsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+text = "🍖 10 / 10"
+
+[node name="EmeraldsLabel" type="Label" parent="MainPanel/MainVBox/ContentHBox/LeftPanel/StatsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 18
+text = "💎 0"
+
+[node name="CenterPanel" type="VBoxContainer" parent="MainPanel/MainVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CategoryTabs" type="HBoxContainer" parent="MainPanel/MainVBox/ContentHBox/CenterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TabAll" type="Button" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/CategoryTabs"]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Все"
+
+[node name="TabResources" type="Button" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/CategoryTabs"]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+toggle_mode = true
+text = "Ресурсы"
+
+[node name="TabArtifacts" type="Button" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/CategoryTabs"]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+toggle_mode = true
+text = "Артефакты"
+
+[node name="TabScrolls" type="Button" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/CategoryTabs"]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+toggle_mode = true
+text = "Свитки"
+
+[node name="TabPotions" type="Button" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/CategoryTabs"]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+toggle_mode = true
+text = "Зелья"
+
+[node name="TabRations" type="Button" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/CategoryTabs"]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+toggle_mode = true
+text = "Пайки"
+
+[node name="TabEssences" type="Button" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/CategoryTabs"]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+toggle_mode = true
+text = "Эссенции"
+
+[node name="ItemGridScroll" type="ScrollContainer" parent="MainPanel/MainVBox/ContentHBox/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemGrid" type="GridContainer" parent="MainPanel/MainVBox/ContentHBox/CenterPanel/ItemGridScroll"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="RightPanel" type="VBoxContainer" parent="MainPanel/MainVBox/ContentHBox"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ItemPreview" type="TextureRect" parent="MainPanel/MainVBox/ContentHBox/RightPanel"]
+custom_minimum_size = Vector2(240, 240)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemNameLabel" type="Label" parent="MainPanel/MainVBox/ContentHBox/RightPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "—"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ItemRarityLabel" type="Label" parent="MainPanel/MainVBox/ContentHBox/RightPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="ItemStatsLabel" type="RichTextLabel" parent="MainPanel/MainVBox/ContentHBox/RightPanel"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ItemDescriptionLabel" type="RichTextLabel" parent="MainPanel/MainVBox/ContentHBox/RightPanel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.7, 0.7, 0.7, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ActionButtons" type="HBoxContainer" parent="MainPanel/MainVBox/ContentHBox/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EquipButton" type="Button" parent="MainPanel/MainVBox/ContentHBox/RightPanel/ActionButtons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.8, 0.4, 1)
+text = "Экипировать"
+
+[node name="UseButton" type="Button" parent="MainPanel/MainVBox/ContentHBox/RightPanel/ActionButtons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.6, 1, 1)
+text = "Использовать"
+
+[node name="DropButton" type="Button" parent="MainPanel/MainVBox/ContentHBox/RightPanel/ActionButtons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.3, 0.3, 1)
+text = "Выбросить"
+
+[node name="QuickAccessBar" type="HBoxContainer" parent="MainPanel/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="QuickSlot1" type="PanelContainer" parent="MainPanel/MainVBox/QuickAccessBar"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Слот 1"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/QuickAccessBar/QuickSlot1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "📜"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuickSlot2" type="PanelContainer" parent="MainPanel/MainVBox/QuickAccessBar"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Слот 2"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/QuickAccessBar/QuickSlot2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "📜"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuickSlot3" type="PanelContainer" parent="MainPanel/MainVBox/QuickAccessBar"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+tooltip_text = "Слот 3"
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="MainPanel/MainVBox/QuickAccessBar/QuickSlot3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "📜"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TooltipPopup" type="PopupPanel" parent="."]
+
+[node name="TooltipContent" type="VBoxContainer" parent="TooltipPopup"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+theme_override_constants/separation = 5
+
+[node name="TooltipIcon" type="TextureRect" parent="TooltipPopup/TooltipContent"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TooltipLabel" type="RichTextLabel" parent="TooltipPopup/TooltipContent"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="InventorySystem" type="Node" parent="."]
+script = ExtResource("2_31fix")

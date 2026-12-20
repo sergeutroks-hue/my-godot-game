@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RationData" load_steps=3 format=3 uid="uid://bidnk86pgfmag"]
+
+[ext_resource type="Texture2D" uid="uid://bqhxmky424xqa" path="res://assets/icons/rations/ration_standard.png" id="1_b7kn1"]
+[ext_resource type="Script" uid="uid://c2a1867e3lj4g" path="res://scripts/data/RationData.gd" id="1_ltpl5"]
+
+[resource]
+script = ExtResource("1_ltpl5")
+ration_name = "Пир героя"
+quality = 3
+description = "Роскошный пир. Восстанавливает сытость и даёт +2 ATK, +2 DEF на 3 хода."
+icon = ExtResource("1_b7kn1")
+satiety_restore = 12
+temporary_buff = "+2 ATK, +2 DEF"
+buff_duration = 3
+color = Color(0.54509807, 0.4117647, 0.078431375, 1)
+metadata/_custom_type_script = "uid://c2a1867e3lj4g"

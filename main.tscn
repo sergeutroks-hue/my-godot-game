@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://3q3w6xsmm3p4"]
+
+[ext_resource type="Script" uid="uid://mqxxexnfj46s" path="res://scripts/bricks/Board.gd" id="1_board"]
+[ext_resource type="PackedScene" uid="uid://d2piihtjr0bhe" path="res://scenes/tile_card.tscn" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://b5fcooqpvhjsc" path="res://scripts/bricks/CameraController.gd" id="13_trceg"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Board" type="Node3D" parent="."]
+script = ExtResource("1_board")
+tile_scene = ExtResource("2_0wfyh")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.70710695, 0.70710695, 0, -0.70710695, 0.70710695, 0, 22, 22)
+current = true
+script = ExtResource("13_trceg")
+move_speed = 12.0
+pan_speed = 0.02
+zoom_step = 1.0
+min_height = 12.0
+max_height = 40.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 10, 0)
+light_color = Color(1, 0.95, 0.9, 1)

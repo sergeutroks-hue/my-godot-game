@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MobData" load_steps=3 format=3 uid="uid://bjklj3yxi0d38"]
+
+[ext_resource type="Script" uid="uid://c8dtqn4joybct" path="res://scripts/bricks/MobData.gd" id="1_5ahu0"]
+[ext_resource type="Resource" uid="uid://sfudi1ebpunt" path="res://data/essences/essence_bad.tres" id="1_vt5ox"]
+
+[resource]
+script = ExtResource("1_5ahu0")
+mob_name = "Курица"
+faction = 0
+description = "Мирное животное. Даёт яйца и перья."
+max_hp = 4
+atk = 0
+xp_reward = 1
+preferred_biome = "PLAINS"
+best_loot = ExtResource("1_vt5ox")
+best_loot_chance = 0.5
+faith_affinity = 0.05
+metadata/_custom_type_script = "uid://c8dtqn4joybct"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TileBiomeData" load_steps=2 format=3 uid="uid://cypjs07w8bd78"]
+
+[ext_resource type="Script" uid="uid://d3176ucampkd7" path="res://scripts/data/TileBiomeData.gd" id="1_vr6p6"]
+
+[resource]
+script = ExtResource("1_vr6p6")
+tile_name = "Лесной тайл"
+tile_type = 8
+rarity = 1
+biome_name = "FOREST"
+color = Color(0.2, 0.5019608, 0.2, 1)
+resource_type = "wood"
+resource_chance = 0.6
+resource_amount_min = 2
+resource_amount_max = 5
+structure_type = "TREE"
+structure_chance = 0.5
+tags = Array[String](["forest", "trees", "wood"])
+metadata/_custom_type_script = "uid://d3176ucampkd7"

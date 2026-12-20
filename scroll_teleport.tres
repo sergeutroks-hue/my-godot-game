@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ScrollData" load_steps=3 format=3 uid="uid://c4uric6ivi7ad"]
+
+[ext_resource type="Script" uid="uid://caplfwsm661dv" path="res://scripts/data/ScrollData.gd" id="1_cjjpn"]
+[ext_resource type="Texture2D" uid="uid://ypux6uptdj5k" path="res://assets/icons/scrolls/scroll_teleport.png" id="1_hd4xo"]
+
+[resource]
+script = ExtResource("1_cjjpn")
+scroll_name = "Телепорт"
+scroll_type = 1
+rarity = 1
+icon = ExtResource("1_hd4xo")
+effect_description = "Перемещение на любой тайл в радиусе 5"
+effect_value = 5
+essence_cost_normal = 1
+requires_world = true
+metadata/_custom_type_script = "uid://caplfwsm661dv"

@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=3 uid="uid://c83y11t8ag7o3"]
+
+[ext_resource type="Script" uid="uid://4oaf7pjure6y" path="res://scripts/ui/VillageUI.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b472vajardru1" path="res://scripts/systems/VillageSystem.gd" id="2_16mui"]
+[ext_resource type="Script" uid="uid://wn1cuwfrwu0o" path="res://scripts/systems/InventorySystem.gd" id="3_u5hy4"]
+
+[node name="VillageUI" type="Control" node_paths=PackedStringArray("village_system", "inventory")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+village_system = NodePath("VillageSystem")
+inventory = NodePath("InventorySystem")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.08, 0.85)
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -325.0
+offset_right = 550.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="MainPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleBar" type="HBoxContainer" parent="MainPanel/MainVBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainPanel/MainVBox/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "🏘️ ДЕРЕВНЯ"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="MainPanel/MainVBox/TitleBar"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+text = "✕ Закрыть"
+
+[node name="ContentHBox" type="HBoxContainer" parent="MainPanel/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainPanel/MainVBox/ContentHBox"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RightPanel" type="VBoxContainer" parent="MainPanel/MainVBox/ContentHBox"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CenterPanel" type="VBoxContainer" parent="MainPanel/MainVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BottomPanel" type="VBoxContainer" parent="MainPanel/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VillageSystem" type="Node" parent="."]
+script = ExtResource("2_16mui")
+metadata/_custom_type_script = "uid://b472vajardru1"
+
+[node name="InventorySystem" type="Node" parent="."]
+script = ExtResource("3_u5hy4")
+metadata/_custom_type_script = "uid://wn1cuwfrwu0o"

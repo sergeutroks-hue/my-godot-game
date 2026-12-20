@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RationData" load_steps=3 format=3 uid="uid://l4xwkglvqgr5"]
+
+[ext_resource type="Texture2D" uid="uid://cjvl5q7nrjvbq" path="res://assets/icons/rations/ration_good.png" id="1_0u8xy"]
+[ext_resource type="Script" uid="uid://c2a1867e3lj4g" path="res://scripts/data/RationData.gd" id="1_huqn7"]
+
+[resource]
+script = ExtResource("1_huqn7")
+ration_name = "Жареное мясо"
+quality = 2
+description = "Сочное жареное мясо. Восстанавливает сытость и даёт +1 DEF на 2 хода."
+icon = ExtResource("1_0u8xy")
+satiety_restore = 7
+temporary_buff = "+1 DEF"
+buff_duration = 2
+color = Color(0.54509807, 0.4117647, 0.078431375, 1)
+metadata/_custom_type_script = "uid://c2a1867e3lj4g"

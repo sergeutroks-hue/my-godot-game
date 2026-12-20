@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ScrollData" load_steps=3 format=3 uid="uid://biwjoy6wtd7tg"]
+
+[ext_resource type="Texture2D" uid="uid://cdss75luyxa6k" path="res://assets/icons/scrolls/scroll_revive.png" id="1_10kc3"]
+[ext_resource type="Script" uid="uid://caplfwsm661dv" path="res://scripts/data/ScrollData.gd" id="1_mf8c6"]
+
+[resource]
+script = ExtResource("1_mf8c6")
+scroll_name = "Возрождение"
+rarity = 3
+icon = ExtResource("1_10kc3")
+effect_description = "Воскрешает павшего с 50% HP"
+effect_value = 50
+essence_cost_mythic = 1
+metadata/_custom_type_script = "uid://caplfwsm661dv"

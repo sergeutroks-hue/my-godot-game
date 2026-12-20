@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MobData" load_steps=3 format=3 uid="uid://bmx34b24shoqq"]
+
+[ext_resource type="Resource" uid="uid://cpq7wvx5ak6i" path="res://data/essences/essence_good.tres" id="1_hm1jx"]
+[ext_resource type="Script" uid="uid://c8dtqn4joybct" path="res://scripts/bricks/MobData.gd" id="1_uk3qd"]
+
+[resource]
+script = ExtResource("1_uk3qd")
+mob_name = "Железный голем"
+faction = 1
+description = "Защитник деревень. Отбрасывает врагов."
+max_hp = 30
+atk = 8
+defense = 3
+spd = 1
+xp_reward = 15
+preferred_biome = "VILLAGE"
+best_loot = ExtResource("1_hm1jx")
+best_loot_chance = 0.7
+faith_affinity = 0.15
+ability = 21
+metadata/_custom_type_script = "uid://c8dtqn4joybct"

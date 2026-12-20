@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=3 uid="uid://dnpkabatu8i44"]
+
+[ext_resource type="Script" uid="uid://6lpvnccn7h6h" path="res://scripts/systems/CombatSystem.gd" id="1_system"]
+[ext_resource type="Script" uid="uid://k0rkjgx14t7m" path="res://scripts/ui/CombatUI.gd" id="2_ui"]
+
+[sub_resource type="Environment" id="Environment_v28a3"]
+ambient_light_source = 3
+ambient_light_energy = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v28a3"]
+albedo_color = Color(1.6845763e-06, 0.7899587, 0.22548518, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v28a3"]
+material = SubResource("StandardMaterial3D_v28a3")
+size = Vector3(12, 0.2, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8d5bv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coujh"]
+albedo_color = Color(1, 1, 1, 0.42352942)
+
+[sub_resource type="BoxMesh" id="BoxMesh_80txm"]
+material = SubResource("StandardMaterial3D_coujh")
+size = Vector3(12, 0.01, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1s5qe"]
+size = Vector3(3, 0.1, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0dm4b"]
+size = Vector3(3, 0.1, 12)
+
+[node name="CombatArena" type="Node3D"]
+
+[node name="CombatSystem" type="Node" parent="."]
+script = ExtResource("1_system")
+metadata/_custom_type_script = "uid://6lpvnccn7h6h"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 12, 12)
+current = true
+fov = 50.0
+near = 0.1
+far = 200.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_v28a3")
+
+[node name="ArenaRoot" type="Node3D" parent="."]
+
+[node name="Ground" type="MeshInstance3D" parent="ArenaRoot"]
+mesh = SubResource("BoxMesh_v28a3")
+surface_material_override/0 = SubResource("StandardMaterial3D_8d5bv")
+
+[node name="GridLines" type="MeshInstance3D" parent="ArenaRoot"]
+mesh = SubResource("BoxMesh_80txm")
+
+[node name="ObstaclesLayer" type="Node3D" parent="ArenaRoot"]
+
+[node name="PlayerSpawnZone" type="Node3D" parent="ArenaRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaRoot/PlayerSpawnZone"]
+shape = SubResource("BoxShape3D_1s5qe")
+
+[node name="EnemySpawnZone" type="Node3D" parent="ArenaRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaRoot/EnemySpawnZone"]
+shape = SubResource("BoxShape3D_0dm4b")
+
+[node name="UnitsLayer" type="Node3D" parent="ArenaRoot"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="CombatUI" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("combat_system")]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+script = ExtResource("2_ui")
+combat_system = NodePath("../../CombatSystem")

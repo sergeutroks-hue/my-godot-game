@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MobData" load_steps=3 format=3 uid="uid://bpn3hurpheo2n"]
+
+[ext_resource type="Script" uid="uid://c8dtqn4joybct" path="res://scripts/bricks/MobData.gd" id="1_1nscd"]
+[ext_resource type="Resource" uid="uid://sfudi1ebpunt" path="res://data/essences/essence_bad.tres" id="1_2a81x"]
+
+[resource]
+script = ExtResource("1_1nscd")
+mob_name = "Овца"
+faction = 0
+description = "Мирное животное. Даёт шерсть."
+max_hp = 8
+atk = 0
+spd = 1
+xp_reward = 2
+preferred_biome = "PLAINS"
+best_loot = ExtResource("1_2a81x")
+best_loot_chance = 0.6
+faith_affinity = 0.05
+metadata/_custom_type_script = "uid://c8dtqn4joybct"

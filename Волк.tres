@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MobData" load_steps=3 format=3 uid="uid://det7bafcp0ahi"]
+
+[ext_resource type="Resource" uid="uid://bmjc8awopqc1e" path="res://data/essences/essence_normal.tres.tres" id="1_fdpbc"]
+[ext_resource type="Script" uid="uid://c8dtqn4joybct" path="res://scripts/bricks/MobData.gd" id="1_ntrs0"]
+
+[resource]
+script = ExtResource("1_ntrs0")
+mob_name = "Волк"
+faction = 1
+description = "Нейтральный хищник. Атакует, если provoked."
+max_hp = 12
+atk = 3
+defense = 1
+spd = 3
+preferred_biome = "DARK_FOREST"
+best_loot = ExtResource("1_fdpbc")
+best_loot_chance = 0.5
+metadata/_custom_type_script = "uid://c8dtqn4joybct"

@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3 uid="uid://dh1cx78oj1chm"]
+
+[ext_resource type="Script" uid="uid://01u3wyf14ug5" path="res://scripts/bricks/MainMenu.gd" id="1_yqorp"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqorp")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 48
+text = "🎮 ПЛОХАЯ ИСТОРИЯ ИГРОКОВ"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "Black Edition v7.0"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="BtnStart" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🎮 НАЧАТЬ ИГРУ"
+
+[node name="BtnBestiary" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "📖 БЕСТИАРИЙ"
+
+[node name="BtnSettings" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "⚙ НАСТРОЙКИ"
+
+[node name="BtnCredits" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "📜 О КОДЕКСЕ"
+
+[node name="BtnQuit" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🚪 ВЫХОД"

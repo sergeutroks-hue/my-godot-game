@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ScrollData" load_steps=3 format=3 uid="uid://demtni8x02hbq"]
+
+[ext_resource type="Texture2D" uid="uid://clpy5mmv3vjg4" path="res://assets/icons/scrolls/scroll_heal.png" id="1_6yx7b"]
+[ext_resource type="Script" uid="uid://caplfwsm661dv" path="res://scripts/data/ScrollData.gd" id="1_v60qo"]
+
+[resource]
+script = ExtResource("1_v60qo")
+scroll_name = "Малое исцеление"
+icon = ExtResource("1_6yx7b")
+effect_description = "+3 HP всем союзникам"
+effect_value = 3
+essence_cost_bad = 2
+metadata/_custom_type_script = "uid://caplfwsm661dv"

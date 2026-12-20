@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MobSpawnTable" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/bricks/MobSpawnEntry.gd" id="1_wduwb"]
+[ext_resource type="Script" path="res://scripts/bricks/MobSpawnTable.gd" id="2_bymyy"]
+
+[resource]
+script = ExtResource("2_bymyy")
+table_name = "Спавн леса"

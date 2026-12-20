@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ScrollData" load_steps=3 format=3 uid="uid://b0phmtksto1ps"]
+
+[ext_resource type="Texture2D" uid="uid://cj68e4y6hxc0h" path="res://assets/icons/scrolls/scroll_fire.png" id="1_1aqts"]
+[ext_resource type="Script" uid="uid://caplfwsm661dv" path="res://scripts/data/ScrollData.gd" id="1_iivmb"]
+
+[resource]
+script = ExtResource("1_iivmb")
+scroll_name = "Огненный шторм"
+scroll_type = 0
+rarity = 1
+icon = ExtResource("1_1aqts")
+effect_description = "3 урона всем врагам на арене"
+effect_value = 3
+essence_cost_normal = 3
+requires_combat = true
+metadata/_custom_type_script = "uid://caplfwsm661dv"

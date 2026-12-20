@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ScrollData" load_steps=3 format=3 uid="uid://yoyh23uhym8o"]
+
+[ext_resource type="Texture2D" uid="uid://bs2ccojrdexb3" path="res://assets/icons/scrolls/scroll_shield.png" id="1_nb2fx"]
+[ext_resource type="Script" uid="uid://caplfwsm661dv" path="res://scripts/data/ScrollData.gd" id="1_tndj4"]
+
+[resource]
+script = ExtResource("1_tndj4")
+scroll_name = "Щит земли"
+scroll_type = 0
+rarity = 2
+icon = ExtResource("1_nb2fx")
+effect_description = "+3 DEF всем союзникам"
+effect_value = 3
+effect_duration = 3
+essence_cost_good = 2
+requires_combat = true
+metadata/_custom_type_script = "uid://caplfwsm661dv"

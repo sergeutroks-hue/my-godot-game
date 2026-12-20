@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TileBiomeData" load_steps=2 format=3 uid="uid://diporxmjhat5y"]
+
+[ext_resource type="Script" uid="uid://d3176ucampkd7" path="res://scripts/data/TileBiomeData.gd" id="1_hxv6d"]
+
+[resource]
+script = ExtResource("1_hxv6d")
+tile_name = "Водяной тайл"
+tile_type = 3
+color = Color(0.3019608, 0.5803922, 1, 1)
+spawn_weight = 0.5
+passable = false
+tags = Array[String](["water", "ocean", "impassable"])
+metadata/_custom_type_script = "uid://d3176ucampkd7"

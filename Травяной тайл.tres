@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TileBiomeData" load_steps=2 format=3 uid="uid://cxlhc6cr7nnaw"]
+
+[ext_resource type="Script" uid="uid://d3176ucampkd7" path="res://scripts/data/TileBiomeData.gd" id="1_oqqmj"]
+
+[resource]
+script = ExtResource("1_oqqmj")
+tile_name = "Травяной тайл"
+resource_type = "wood"
+tags = Array[String](["grass", "plains", "common"])
+metadata/_custom_type_script = "uid://d3176ucampkd7"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RationData" load_steps=3 format=3 uid="uid://capjseddl3elf"]
+
+[ext_resource type="Texture2D" uid="uid://c47owpg2asuby" path="res://assets/icons/rations/ration_poor.png" id="1_h2b3h"]
+[ext_resource type="Script" uid="uid://c2a1867e3lj4g" path="res://scripts/data/RationData.gd" id="1_n868s"]
+
+[resource]
+script = ExtResource("1_n868s")
+ration_name = "Вчерашний хлеб"
+quality = 1
+description = "Чёрствый, но ещё съедобный хлеб. Просто утоляет голод."
+icon = ExtResource("1_h2b3h")
+satiety_restore = 4
+color = Color(0.54509807, 0.4117647, 0.078431375, 1)
+metadata/_custom_type_script = "uid://c2a1867e3lj4g"
